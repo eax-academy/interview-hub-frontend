@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Questions Hub</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <img src="assets/logo.png" alt="Logo">
+      <h1>Interview Questions Hub</h1>
+    </div>
+    <nav>
+      <button id="btn-home">Browse</button>
+      <button id="btn-post">Post Question</button>
+      <button id="btn-bookmarks">My Bookmarks</button>
+    </nav>
+  </header>
+
+  <main id="main-view">
+
+    <!-- Browse Section -->
+    <section id="browse-section" class="view active">
+      <div class="search-bar">
+        <input id="search-input" type="text" placeholder="Search questions, company, or technology...">
+      </div>
+
+      <aside class="sidebar">
+        <h3>Filters</h3>
+        <div class="filter-group">
+          <label>Company</label>
+          <select id="filter-company">
+            <option value="">All</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Technology</label>
+          <select id="filter-tech">
+            <option value="">All</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Difficulty</label>
+          <select id="filter-difficulty">
+            <option value="">All</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="questions-content">
+        <div id="question-grid" class="question-grid">
+          <!-- Question cards will appear here -->
+        </div>
+      </section>
+    </section>
+
+    <!-- Post Question Section -->
+    <section id="post-section" class="view hidden">
+      <h2>Submit an Interview Question</h2>
+      <form id="post-form">
+        <input id="company" type="text" placeholder="Company name" required>
+        <input id="position" type="text" placeholder="Position" required>
+        <input id="technology" type="text" placeholder="Technology (e.g., React, C++)" required>
+        <select id="difficulty" required>
+          <option value="">Select difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <textarea id="question-text" placeholder="Write the interview question..." required></textarea>
+        <textarea id="answer-text" placeholder="Optional: Add sample answer or hints"></textarea>
+        <button type="submit">Post Question</button>
+      </form>
+    </section>
+
+    <!-- Bookmarks Section -->
+    <section id="bookmarks-section" class="view hidden">
+      <h2>My Bookmarked Questions</h2>
+      <div id="bookmarks-container" class="question-grid"></div>
+    </section>
+
+    <!-- Detail View Section -->
+    <section id="detail-section" class="view hidden">
+      <button id="btn-back">← Back</button>
+      <h2 id="detail-company"></h2>
+      <p><strong>Position:</strong> <span id="detail-position"></span></p>
+      <p><strong>Technology:</strong> <span id="detail-technology"></span></p>
+      <p><strong>Difficulty:</strong> <span id="detail-difficulty"></span></p>
+      <p id="detail-question"></p>
+      <p id="detail-answer"></p>
+      <button id="btn-bookmark">Bookmark</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Interview Questions Hub — Community-driven learning platform</p>
+  </footer>
+
+  <script src="scripts/app.js"></script>
+  <script src="scripts/ui.js"></script>
+  <script src="scripts/questions.js"></script>
+  <script src="scripts/filters.js"></script>
+  <script src="scripts/bookmarks.js"></script>
+</body>
+</html>

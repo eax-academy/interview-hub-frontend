@@ -1,0 +1,93 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background-color: #f8f9fa;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: #003366;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  width: 100%;
+}
+
+.navbar button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+main {
+  width: 80%;
+  max-width: 1000px;
+  margin-top: 20px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.search-bar {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.search-bar input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.sidebar {
+  float: left;
+  width: 22%;
+  background: white;
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.questions-content {
+  margin-left: 24%;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 15px;
+}
+
+.question-card {
+  background: white;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.question-card h3 {
+  margin-top: 0;
+}
+
+footer {
+  background: #003366;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 10px;
+  margin-top: auto;
+}
