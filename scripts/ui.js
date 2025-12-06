@@ -18,19 +18,41 @@ export function renderQuestionCard(q) {
 // View detail
 document.addEventListener('click', e => {
   if (e.target.classList.contains('btn-view')) {
-    const id = e.target.dataset.id;
-    const q = getQuestionById(id);
-    showDetail(q);
+    const qId = e.target.dataset.id;
+    showDetail(qId);
   }
 });
 
-function showDetail(q) {
-  document.getElementById('detail-company').textContent = q.company;
-  document.getElementById('detail-position').textContent = q.position;
-  document.getElementById('detail-technology').textContent = q.technology;
-  document.getElementById('detail-difficulty').textContent = q.difficulty;
-  document.getElementById('detail-question').textContent = q.question;
-  document.getElementById('detail-answer').textContent = q.answer || 'No answer provided.';
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('detail-section').classList.add('active');
+export function showDetail(qId) {
+  // Fetch question from backend by ID
+  fetch(`http://localhost:5000/api/questions/${qId}`)
+    .then(res => res.json())
+    .then(q => {
+      const detailSection = document.getElementById('detail-section');
+
+      document.getElementById('detail-company').textContent = q.company;
+      document.getElementById('detail-position').textContent = q.position;
+      document.getElementById('detail-technology').textContent = q.technology;
+      document.getElementById('detail-difficulty').textContent = q.difficulty;
+      document.getElementById('detail-question').textContent = q.question;
+      document.getElementById('detail-answer').textContent = q.answer || 'No answer provided.';
+
+      // Show buttons (placeholders)
+      const actions = document.getElementById('detail-actions');
+      actions.innerHTML = `
+        <button id="btn-upvote">👍 Upvote</button>
+        <button id="btn-bookmark">🔖 Bookmark</button>
+        <button id="btn-solved">✅ Mark Solved</button>
+      `;
+
+      // Switch views
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      detailSection.classList.add('active');
+    })
+    .catch(err => console.error('Failed to fetch question detail:', err));
 }
+
+document.getElementById('btn-back')?.addEventListener('click', () => {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('browse-section').classList.add('active');
+});

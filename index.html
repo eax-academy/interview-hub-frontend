@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interview Questions Hub</title>
-  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-
+  <!-- Navbar -->
   <header class="navbar">
     <div class="logo">
-      <img src="assets/logo.png" alt="Logo">
+      <img src="assets/logo.png" alt="Logo" />
       <h1>Interview Questions Hub</h1>
     </div>
     <nav>
@@ -20,8 +20,8 @@
     </nav>
   </header>
 
+  <!-- Main content -->
   <main id="main-view">
-
     <!-- Browse Section -->
     <section id="browse-section" class="view active">
       <div class="search-bar">
@@ -36,14 +36,12 @@
             <option value="">All</option>
           </select>
         </div>
-
         <div class="filter-group">
           <label>Technology</label>
           <select id="filter-tech">
             <option value="">All</option>
           </select>
         </div>
-
         <div class="filter-group">
           <label>Difficulty</label>
           <select id="filter-difficulty">
@@ -59,6 +57,7 @@
         <div id="question-grid" class="question-grid">
           <!-- Question cards will appear here -->
         </div>
+        <button id="load-more" class="load-more-btn">Load More</button>
       </section>
     </section>
 
@@ -87,7 +86,7 @@
       <div id="bookmarks-container" class="question-grid"></div>
     </section>
 
-    <!-- Detail View Section -->
+    <!-- Detail Section -->
     <section id="detail-section" class="view hidden">
       <button id="btn-back">← Back</button>
       <h2 id="detail-company"></h2>
@@ -96,15 +95,20 @@
       <p><strong>Difficulty:</strong> <span id="detail-difficulty"></span></p>
       <p id="detail-question"></p>
       <p id="detail-answer"></p>
-      <button id="btn-bookmark">Bookmark</button>
+      <div class="detail-buttons">
+        <button id="btn-bookmark">🔖 Bookmark</button>
+        <button id="btn-upvote">👍 Upvote</button>
+        <button id="btn-mark-solved">✅ Mark Solved</button>
+      </div>
     </section>
-
   </main>
 
+  <!-- Footer -->
   <footer>
     <p>© 2025 Interview Questions Hub — Community-driven learning platform</p>
   </footer>
 
+  <!-- Scripts -->
   <script src="scripts/app.js"></script>
   <script src="scripts/ui.js"></script>
   <script src="scripts/questions.js"></script>
